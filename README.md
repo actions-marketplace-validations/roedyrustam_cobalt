@@ -9,7 +9,7 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 
 <p align="center">
   <a href="https://cobalt.vercel.app/"><img src="./assets/badges/showcase.svg" alt="Web Showcase" height="28" /></a>
-  <a href="https://github.com/roedyrustam/cobalt/releases"><img src="./assets/badges/npm.svg" alt="Release v6.0.1" height="28" /></a>
+  <a href="https://www.npmjs.com/package/@rudyrustam/cobalt"><img src="./assets/badges/npm.svg" alt="npm v6.0.1" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen.svg" alt="CI Status" height="28" /></a>
   <a href="docs/BENCHMARKS.md"><img src="./assets/badges/verifiers.svg" alt="20 Core Verifiers" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/LICENSE"><img src="./assets/badges/license.svg" alt="License" height="28" /></a>
@@ -25,14 +25,14 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 
 ```bash
 # 1. Detect your stack and install only 10–18 relevant skills (95.8% fewer tokens)
-npx github:roedyrustam/cobalt pack smart --install
+npx @rudyrustam/cobalt pack smart --install
 
 # 2. Run deterministic guardrails & Anti-Slop strict gate (or emit SARIF v2.1.0)
-npx github:roedyrustam/cobalt guard
-npx github:roedyrustam/cobalt guard --format=sarif --sarif-out=reports/cobalt-guard.sarif
+npx @rudyrustam/cobalt guard
+npx @rudyrustam/cobalt guard --format=sarif --sarif-out=reports/cobalt-guard.sarif
 
 # 3. Preview safe auto-fixes as a unified diff before writing to disk
-npx github:roedyrustam/cobalt fix src/app.css
+npx @rudyrustam/cobalt fix src/app.css
 ```
 
 **Drop into GitHub Actions as a PR Gate (`.github/workflows/ci.yml`):**
@@ -48,10 +48,10 @@ npx github:roedyrustam/cobalt fix src/app.css
 <summary><b>More setup options (Cross-IDE dry-run, shell installers & benchmarks)</b></summary>
 
 ```bash
-npx github:roedyrustam/cobalt profile init      # pin .cobaltrc.json profile
-npx github:roedyrustam/cobalt doctor            # verify local setup
-npx github:roedyrustam/cobalt --all --dry-run   # preview IDE rule targets without writing
-npx github:roedyrustam/cobalt --claude --project .
+npx @rudyrustam/cobalt profile init      # pin .cobaltrc.json profile
+npx @rudyrustam/cobalt doctor            # verify local setup
+npx @rudyrustam/cobalt --all --dry-run   # preview IDE rule targets without writing
+npx @rudyrustam/cobalt --claude --project .
 ```
 
 - **Local verification:** `npm test` (Node test suite, CLI contract checks, and Anti-Slop strict gate) • `npm run doctor` (`8/8`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.8%` token savings) • `npm run audit:tarball` (`2.4 MB`, `0` npm lifecycle scripts)
@@ -101,7 +101,7 @@ npx github:roedyrustam/cobalt --claude --project .
 
 ## 🧩 Verifier-Backed Domain Library (160 Optional Modules, Load Only 10–18)
 
-Rather than dumping every prompt into your context window, Cobalt centers on **20 Core Deterministic Verifiers** (see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)) backed by an optional library of **160 domain modules** that are auto-selected per stack (`npx github:roedyrustam/cobalt pack smart --install`) for **95.9% lower token overhead**.
+Rather than dumping every prompt into your context window, Cobalt centers on **20 Core Deterministic Verifiers** (see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)) backed by an optional library of **160 domain modules** that are auto-selected per stack (`npx @rudyrustam/cobalt pack smart --install`) for **95.9% lower token overhead**.
 
 > 📖 **Browse Complete Directory**: View the comprehensive [160-Skill Interactive Catalog (`CATALOG.md`)](CATALOG.md) or explore the interactive live showcase at [**cobalt.vercel.app**](https://cobalt.vercel.app/) or generate machine-readable indexes anytime via `cobalt docs markdown` or `cobalt docs json`.
 
@@ -316,16 +316,19 @@ Welcome to **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Posit
 ### 🚀 Universal Installation Guide (All IDEs & LLMs)
 *Supported Platforms: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), and OpenCode.*
 
-#### Method 1: GitHub NPX Installation (Recommended — npm release pending)
-The CLI runs directly from the GitHub repository until the npm package is published:
+#### Method 1: npm NPX Installation (Recommended)
+Run or install the official scoped package directly from npm:
 ```bash
 # Run installer for all detected IDEs & platforms
-npx github:roedyrustam/cobalt --all
+npx @rudyrustam/cobalt --all
 
 # Scaffold a new project
-npx github:roedyrustam/cobalt init my-project
+npx @rudyrustam/cobalt init my-project
+
+# Or install globally
+npm install -g @rudyrustam/cobalt
 ```
-> **Note:** `@rudyrustam/cobalt` is not yet published on npm. Until the npm release, use the GitHub commands above (or the clone/manual methods below). The unscoped `cobalt` package on npm is an unrelated project.
+> **Note:** Always use the scoped package **`@rudyrustam/cobalt`**. The unscoped `cobalt` package on npm is an unrelated project.
 
 #### Method 2: GitHub Clone or Global Git Install (Always Latest)
 You can install or execute Cobalt directly from the GitHub repository using any of the following methods:
@@ -488,16 +491,19 @@ Selamat datang di **Cobalt** — **20 Core Deterministic Verifiers — < 2% Fals
 ### 🚀 Panduan Instalasi Universal (Semua IDE & LLM)
 *Platform Didukung: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), dan OpenCode.*
 
-#### Metode 1: Instalasi GitHub NPX (Rekomendasi — rilis npm belum tersedia)
-CLI dijalankan langsung dari repositori GitHub sampai package npm dirilis:
+#### Metode 1: Instalasi npm NPX (Rekomendasi)
+Jalankan atau pasang paket resmi berscope langsung dari npm:
 ```bash
 # Jalankan installer untuk seluruh platform IDE yang terdeteksi
-npx github:roedyrustam/cobalt --all
+npx @rudyrustam/cobalt --all
 
 # Scaffold proyek baru
-npx github:roedyrustam/cobalt init proyek-saya
+npx @rudyrustam/cobalt init proyek-saya
+
+# Atau pasang secara global
+npm install -g @rudyrustam/cobalt
 ```
-> **Catatan:** `@rudyrustam/cobalt` belum dirilis di npm. Sampai rilis npm tersedia, gunakan perintah GitHub di atas (atau metode clone/manual di bawah). Package `cobalt` tanpa scope di npm adalah proyek lain.
+> **Catatan:** Selalu gunakan nama paket berscope **`@rudyrustam/cobalt`**. Package `cobalt` tanpa scope di npm adalah proyek lain.
 
 #### Metode 2: Clone GitHub atau Instalasi Global via Git URL (Selalu Versi Terbaru)
 Anda dapat memasang atau mengeksekusi Cobalt langsung dari repositori GitHub dengan beberapa opsi berikut:
@@ -642,16 +648,19 @@ Setiap skill dari 160 skill dilengkapi dengan eksekusi deterministik dan guardra
 ### 🚀 通用安装指南 (所有 IDE 和 LLM)
 *支持的平台: Google Antigravity, Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
 
-#### 方法 1: GitHub NPX 安装 (推荐 — npm 尚未发布)
-在 npm 包发布前，可直接从 GitHub 仓库运行 CLI：
+#### 方法 1: npm NPX 安装 (推荐)
+直接从 npm 运行或安装官方作用域包：
 ```bash
 # 运行安装程序至所有检测到的 IDE
-npx github:roedyrustam/cobalt --all
+npx @rudyrustam/cobalt --all
 
 # 创建新项目
-npx github:roedyrustam/cobalt init my-project
+npx @rudyrustam/cobalt init my-project
+
+# 或全局安装
+npm install -g @rudyrustam/cobalt
 ```
-> **注意：** `@rudyrustam/cobalt` 尚未发布到 npm。在 npm 发布前请使用上述 GitHub 命令（或下方的克隆/手动方式）。npm 上未带作用域的 `cobalt` 是无关项目。
+> **注意：** 请始终使用带作用域的包名 **`@rudyrustam/cobalt`**。npm 上未带作用域的 `cobalt` 是无关项目。
 
 #### 方法 2: GitHub 克隆或通过 Git URL 全局安装 (始终获取最新版)
 您可以直接从 GitHub 仓库安装或运行 Cobalt：
@@ -740,16 +749,19 @@ Willkommen bei **Cobalt** — **20 deterministische Kern-Verifizierer — < 2 % 
 ### 🚀 Universelle Installationsanleitung (Alle IDEs & LLMs)
 *Unterstützte Plattformen: Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode.*
 
-#### Methode 1: GitHub-NPX-Installation (Empfohlen — npm-Veröffentlichung ausstehend)
-Bis das npm-Paket veröffentlicht ist, wird die CLI direkt aus dem GitHub-Repository ausgeführt:
+#### Methode 1: npm-NPX-Installation (Empfohlen)
+Das offizielle Paket direkt über npm ausführen oder installieren:
 ```bash
 # Installer für alle erkannten IDEs ausführen
-npx github:roedyrustam/cobalt --all
+npx @rudyrustam/cobalt --all
 
 # Neues Projekt scaffolden
-npx github:roedyrustam/cobalt init my-project
+npx @rudyrustam/cobalt init my-project
+
+# Oder global installieren
+npm install -g @rudyrustam/cobalt
 ```
-> **Hinweis:** `@rudyrustam/cobalt` ist noch nicht auf npm veröffentlicht. Nutzen Sie bis dahin die GitHub-Befehle (oder die Klon-/manuellen Methoden unten). Das ungescopte Paket `cobalt` auf npm ist ein anderes Projekt.
+> **Hinweis:** Verwenden Sie immer das gescopte Paket **`@rudyrustam/cobalt`**. Das ungescopte Paket `cobalt` auf npm ist ein anderes Projekt.
 
 #### Methode 2: GitHub-Klon oder globale Git-URL-Installation (Immer aktuell)
 Sie können Cobalt direkt aus dem GitHub-Repository ausführen oder installieren:
@@ -838,16 +850,19 @@ npm test
 ### 🚀 ユニバーサルインストールガイド (すべての IDE と LLM)
 *サポートされているプラットフォーム: Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
 
-#### 方法 1: GitHub NPX インストール (推奨 — npm 公開準備中)
-npm パッケージ公開までは GitHub リポジトリから直接 CLI を実行します:
+#### 方法 1: npm NPX インストール (推奨)
+公式のスコープ付きパッケージを npm から直接実行またはインストールします:
 ```bash
 # 検出されたすべての IDE にインストーラーを実行
-npx github:roedyrustam/cobalt --all
+npx @rudyrustam/cobalt --all
 
 # 新しいプロジェクトを作成
-npx github:roedyrustam/cobalt init my-project
+npx @rudyrustam/cobalt init my-project
+
+# またはグローバルインストール
+npm install -g @rudyrustam/cobalt
 ```
-> **注意:** `@rudyrustam/cobalt` はまだ npm に公開されていません。公開までは上記の GitHub コマンド（または下のクローン/手動方式）を使用してください。npm のスコープなし `cobalt` は別プロジェクトです。
+> **注意:** 必ずスコープ付きの **`@rudyrustam/cobalt`** を使用してください。npm のスコープなし `cobalt` は別プロジェクトです。
 
 #### 方法 2: GitHub クローンまたは Git URL によるグローバルインストール (常に最新版)
 GitHub リポジトリから直接 Cobalt を実行またはインストールできます。

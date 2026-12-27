@@ -4,7 +4,7 @@
 > Official Website: https://cobalt.vercel.app/
 > GitHub: https://github.com/roedyrustam/cobalt
 > Author: Roedy Rustam
-> Version: 6.0.0
+> Version: 6.0.1
 
 ---
 
@@ -86,8 +86,8 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `ai-prompt-engineering-expert` (v6.0.0)
 - **Native Prompt Trigger**: `@ai-prompt-engineering-expert`
-- **English Summary**: Prompt engineering, strict JSON Schema
-- **Indonesian Summary**: Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval).
+- **English Summary**: Prompt engineering, strict JSON Schema / Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval)
+- **Indonesian Summary**: Rekayasa prompt, kontrak output terstruktur JSON Schema ketat, MCP, dan evaluasi AI.
 - **Tags**: #ai, #prompt, #engineering
 - **Repository Path**: [`skills/ai-prompt-engineering-expert/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/ai-prompt-engineering-expert/SKILL.md)
 
@@ -121,8 +121,8 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `frontier-ai-models-expert` (v6.0.0)
 - **Native Prompt Trigger**: `@frontier-ai-models-expert`
-- **English Summary**: Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5)
-- **Indonesian Summary**: Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.5).
+- **English Summary**: Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6)
+- **Indonesian Summary**: Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.6).
 - **Tags**: #frontier, #ai, #models
 - **Repository Path**: [`skills/frontier-ai-models-expert/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/frontier-ai-models-expert/SKILL.md)
 
@@ -226,7 +226,7 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `test-time-compute-optimizer` (v6.0.0)
 - **Native Prompt Trigger**: `@test-time-compute-optimizer`
-- **English Summary**: Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3
+- **English Summary**: Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3
 - **Indonesian Summary**: Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran.
 - **Tags**: #test, #time, #compute, #optimizer, #ai
 - **Repository Path**: [`skills/test-time-compute-optimizer/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/test-time-compute-optimizer/SKILL.md)
@@ -507,8 +507,8 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `rust-programming-expert` (v6.0.0)
 - **Native Prompt Trigger**: `@rust-programming-expert`
-- **English Summary**: Rust 2024
-- **Indonesian Summary**: v1.88+ memory safety, Brown Grounded Ownership & Permissions, async Axum, and zero-cost patterns.
+- **English Summary**: Rust 2024 / v1.88+ memory safety, Brown Grounded Ownership & Permissions, async Axum, and zero-cost patterns
+- **Indonesian Summary**: Pemrograman Rust modern: sistem izin kepemilikan Brown, async Axum, dan performa tinggi.
 - **Tags**: #rust, #programming, #backend
 - **Repository Path**: [`skills/rust-programming-expert/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/rust-programming-expert/SKILL.md)
 
@@ -658,8 +658,8 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `passkeys-webauthn-identity-expert` (v6.0.0)
 - **Native Prompt Trigger**: `@passkeys-webauthn-identity-expert`
-- **English Summary**: FIDO2
-- **Indonesian Summary**: WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth.
+- **English Summary**: FIDO2 / WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth
+- **Indonesian Summary**: Autentikasi tanpa kata sandi Passkeys FIDO2 dan SimpleWebAuthn.
 - **Tags**: #passkeys, #webauthn, #identity, #security
 - **Repository Path**: [`skills/passkeys-webauthn-identity-expert/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/passkeys-webauthn-identity-expert/SKILL.md)
 
