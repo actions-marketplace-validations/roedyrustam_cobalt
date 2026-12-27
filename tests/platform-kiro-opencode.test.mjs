@@ -372,13 +372,13 @@ test('repository metadata stays aligned with package keywords and GitHub limits'
   assert.ok(validateRepoMetadata({ ...metadata, topics: [...metadata.topics, 'UPPER_CASE'] }, pkg).length > 0);
 });
 
-test('README uses GitHub installation while npm release is pending, and legacy vibe naming stays removed', async () => {
+test('README uses published npm package installation, and legacy vibe naming stays removed', async () => {
   const readme = await fs.readFile(path.join(PLUGIN_ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes('npx github:roedyrustam/cobalt --all'));
-  assert.ok(readme.includes('npx github:roedyrustam/cobalt init my-project'));
-  assert.equal(readme.includes('npx @rudyrustam/cobalt'), false);
-  assert.equal(readme.includes('npm i -g @rudyrustam/cobalt'), false);
-  assert.ok(readme.includes('not yet published on npm'));
+  assert.ok(readme.includes('npx @rudyrustam/cobalt --all'));
+  assert.ok(readme.includes('npx @rudyrustam/cobalt init my-project'));
+  assert.ok(readme.includes('npm install -g @rudyrustam/cobalt'));
+  assert.equal(readme.includes('not yet published on npm'), false);
+  assert.equal(readme.includes('npx github:roedyrustam/cobalt --all'), false);
 
   const legacyPattern = new RegExp('vi' + 'bes?', 'i');
   const allowedFontPattern = /Great[ +%20]Vibes/i;
