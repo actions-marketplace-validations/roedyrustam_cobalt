@@ -53,13 +53,12 @@ jobs:
           node scripts/package-extension.mjs --output "dist/cobalt-companion-${VERSION}.vsix"
           sha256sum "dist/cobalt-companion-${VERSION}.vsix" sbom.cdx.json > dist/SHA256SUMS.txt
 
-      - name: Install npm 12 for staged publishing
+      - name: Install npm 12 for OIDC Trusted Publishing
         run: npm install -g npm@12
 
-      - name: Stage npm package with provenance
-        run: npm stage publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Uses npm Trusted Publishing (OIDC via id-token: write) — no NPM_TOKEN secret required.
+      - name: Publish npm package with OIDC provenance
+        run: npm publish --provenance --access public
 
       - name: Create GitHub Release with VSIX and SBOM
         shell: bash
