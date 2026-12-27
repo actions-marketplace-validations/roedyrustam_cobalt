@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo.png" alt="Cobalt Logo" width="140" style="border-radius: 18px; margin-bottom: 12px;" />
 
-# ⚡ Cobalt v6.0.1
+# ⚡ Cobalt
 
 **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.**
 
