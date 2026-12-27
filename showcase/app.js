@@ -784,7 +784,7 @@ Enforce deep reasoning prior to code generation:
   trae: {
     file: '.traerules',
     code: `# Trae IDE Universal Bridge
-ecosystem: cobalt-v6.0.0
+ecosystem: cobalt-v6.0.1
 skills_total: ${SKILLS_DATA.length}
 orchestrator: zero-to-prod-orchestrator
 quality_gate: sovereign-anti-slop-strict
@@ -873,7 +873,7 @@ export function initShowcase() {
   // Package Manager Switcher Tabs
   if (dom.pkgManagerTabs) {
     const pkgCommands = {
-      npx: 'npx github:roedyrustam/cobalt init',
+      npx: 'npx @rudyrustam/cobalt init',
       bunx: 'bunx cobalt init',
       pnpm: 'pnpm dlx cobalt init'
     };
@@ -883,7 +883,7 @@ export function initShowcase() {
         tab.classList.add('active');
         const pkg = tab.getAttribute('data-pkg') || 'npx';
         state.pkgManager = pkg;
-        const cmd = pkgCommands[pkg] || 'npx github:roedyrustam/cobalt init';
+        const cmd = pkgCommands[pkg] || 'npx @rudyrustam/cobalt init';
         if (dom.installCmdText) dom.installCmdText.textContent = cmd;
         if (dom.btnCopyInit) dom.btnCopyInit.setAttribute('data-copy', cmd);
       });
@@ -1112,7 +1112,7 @@ export function initShowcase() {
 
   // Welcome terminal line
   appendTerminalLine(`
-<span class="term-badge term-badge-cyan">COBALT v6.0.0</span> Sovereign AI Agent Swarm & Skill Ecosystem
+<span class="term-badge term-badge-cyan">COBALT v6.0.1</span> Sovereign AI Agent Swarm & Skill Ecosystem
 Type '<span class="term-cmd">help</span>' or click any preset badge above to simulate real agent workflows.
 `);
 }

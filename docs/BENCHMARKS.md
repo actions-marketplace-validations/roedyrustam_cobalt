@@ -1,4 +1,4 @@
-# Cobalt Reliability & Verification Benchmarks (`v6.0.0`)
+# Cobalt Reliability & Verification Benchmarks (`v6.0.1`)
 
 **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.**
 
@@ -96,7 +96,7 @@ npm run doctor
 npm run eval:ab
 npm run bench:skills
 npm run audit:tarball
-npx github:roedyrustam/cobalt bridge policy check
+npx @rudyrustam/cobalt bridge policy check
 ```
 
 To run live multi-provider A/B benchmarks, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`:
