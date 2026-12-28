@@ -73,7 +73,7 @@ export function verifyDokuCheckoutNotification(
   requestTarget: string, // path of your notification endpoint e.g., '/api/webhooks/doku/checkout'
   headers: Record<string, string>,
   rawBody: string,
-  maxClockSkewSeconds = 300
+  maxAgeSeconds = 24 * 60 * 60
 ): boolean {
   const reqClientId = headers['client-id'];
   const reqId = headers['request-id'];
@@ -82,9 +82,10 @@ export function verifyDokuCheckoutNotification(
 
   if (reqClientId !== clientId || !reqId || !reqTimestamp) return false;
 
-  // Enforce 300-second replay window on Request-Timestamp
+  // DOKU retries failed notifications up to 12 hours later and does not document whether a retry is re-signed
+  // with a new timestamp, so the window must cover the retries. Replays inside it are stopped by deduplication.
   const parsedTimeMs = Date.parse(reqTimestamp);
-  if (Number.isNaN(parsedTimeMs) || Math.abs(Date.now() - parsedTimeMs) > maxClockSkewSeconds * 1000) {
+  if (Number.isNaN(parsedTimeMs) || Math.abs(Date.now() - parsedTimeMs) > maxAgeSeconds * 1000) {
     return false;
   }
 
@@ -187,6 +188,9 @@ export class DokuService {
     });
 
     const data = await response.json();
+    if (!response.ok || !data.response?.payment?.url) {
+      throw new Error(`DOKU Checkout failed (HTTP ${response.status}): ${JSON.stringify(data)}`);
+    }
     return {
       paymentUrl: data.response.payment.url,
       tokenId: data.response.payment.token_id,
@@ -217,13 +221,17 @@ export class DokuService {
     });
 
     const data = await response.json();
+    if (!response.ok || !data.accessToken) {
+      throw new Error(`DOKU B2B token request failed (HTTP ${response.status}): ${JSON.stringify(data)}`);
+    }
     return data.accessToken;
   }
 
   public async generateDirectQris(accessToken: string, partnerRefNo: string, amount: number, merchantId: string, terminalId: string) {
     const targetPath = '/snap-adapter/b2b/v1.0/qr/qr-mpm-generate';
     const timestamp = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-    const externalId = crypto.randomUUID();
+    // DOKU requires a numeric string that is unique within the day.
+    const externalId = `${Date.now()}${crypto.randomInt(1_000_000).toString().padStart(6, '0')}`;
 
     const body = {
       partnerReferenceNo: partnerRefNo,
@@ -258,7 +266,31 @@ export class DokuService {
 ```
 
 <a name="blueprint-4"></a>
-## Blueprint 4: Blueprint 4
+## Blueprint 4: Atomic Settlement
+
+Call `settleDokuPaymentAtomically` inside one database transaction, so a failed update also rolls back the deduplication row and DOKU's retry can be processed.
+
+```sql
+CREATE TABLE payment_orders (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  invoice_number TEXT NOT NULL UNIQUE,
+  amount_idr BIGINT NOT NULL CHECK (amount_idr > 0),
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SUCCESS', 'FAILED', 'EXPIRED')),
+  channel_code TEXT,
+  settled_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE doku_webhook_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id TEXT NOT NULL UNIQUE,
+  invoice_number TEXT NOT NULL,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
 
 ```typescript
 export interface PgTransactionClient {
@@ -301,7 +333,11 @@ export async function settleDokuPaymentAtomically(
   );
 
   if (updated.rowCount === 0) {
-    return { settled: false, reason: 'ALREADY_FINALIZED' };
+    const pending = await tx.query(
+      `SELECT 1 FROM payment_orders WHERE invoice_number = $1 AND status = 'PENDING'`,
+      [params.invoiceNumber]
+    );
+    return { settled: false, reason: pending.rowCount > 0 ? 'AMOUNT_MISMATCH' : 'ALREADY_FINALIZED' };
   }
 
   return { settled: true, reason: 'SETTLED' };
@@ -361,7 +397,7 @@ export async function settleDokuPaymentAtomically(
 ```
 
 <a name="blueprint-7"></a>
-## Blueprint 7: Blueprint 7
+## Blueprint 7: SNAP Transactional Signature
 
 ```typescript
 export function generateSnapTransactionalSignature(

@@ -1,6 +1,6 @@
 # Cobalt Skills Catalog (160 Skills)
 
-*Universal AI Agent Swarm Architecture (v6.0.0)*
+*Universal AI Agent Swarm Architecture (v6.0.1)*
 
 | Skill Name | Version | Description |
 | :--- | :---: | :--- |
