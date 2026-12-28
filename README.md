@@ -1,11 +1,11 @@
 <div align="center">
   <img src="./assets/logo.png" alt="Cobalt Logo" width="140" style="border-radius: 18px; margin-bottom: 12px;" />
 
-# ⚡ Cobalt
+# ⚡ Cobalt v6.0.1
 
-**20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.**
+**Ship an Indonesian SaaS from any AI IDE: DOKU payments, billing, multi-tenant, and UU PDP built into your agent.**
 
-Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`, `Codex`, `Antigravity`), and SARIF v2.1.0 PR gates in 30 seconds — loading only the **10–18 active modules** matching your stack instead of bloated prompt packs.
+Skills, subagents, and executable guardrails for `Claude Code`, `Cursor`, `Codex`, `Antigravity`, `Kiro`, and `OpenCode`. Start with the `id-saas` pack and add other modules only when your stack needs them.
 
 <p align="center">
   <a href="https://cobalt.vercel.app/"><img src="./assets/badges/showcase.svg" alt="Web Showcase" height="28" /></a>
@@ -24,7 +24,9 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 ### ⚡ Try It in 30 Seconds
 
 ```bash
-# 1. Detect your stack and install only 10–18 relevant skills (95.8% fewer tokens)
+# 1. Install the Indonesian SaaS pack (13 skills)
+npx @rudyrustam/cobalt pack install id-saas
+#    or let Cobalt pick packs from your stack
 npx @rudyrustam/cobalt pack smart --install
 
 # 2. Run deterministic guardrails & Anti-Slop strict gate (or emit SARIF v2.1.0)

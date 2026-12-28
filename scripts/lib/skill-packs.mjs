@@ -11,7 +11,7 @@ import { PLUGIN_ROOT } from './metadata.mjs';
 export const SKILL_PACKS = Object.freeze({
   core: {
     name: 'core',
-    description: 'Essential Swarm Director, Anti-Slop, PRD, and Token Optimization baseline (7 skills)',
+    description: 'Essential Swarm Director, Anti-Slop, PRD, and token optimization baseline (8 skills)',
     skills: [
       'brainstorming', 'zero-to-prod-orchestrator', 'anti-slop', 'session-memory-manager',
       'prd-architect', 'kv-cache-prefix-optimizer', 'llm-finops-router', 'zero-tech-debt-auditor'
@@ -36,9 +36,18 @@ export const SKILL_PACKS = Object.freeze({
       'database-orm-expert', 'supabase-security-expert'
     ]
   },
+  'id-saas': {
+    name: 'id-saas',
+    description: 'Ship an Indonesian SaaS: fullstack, auth, DOKU payments, billing, multi-tenant, UU PDP (13 skills)',
+    skills: [
+      'brainstorming', 'anti-slop', 'senior-frontend', 'nextjs-app-router-expert', 'api-design-expert',
+      'database-orm-expert', 'authentication-identity-expert', 'e2e-testing-expert', 'doku-payment-gateway',
+      'saas-billing', 'saas-multi-tenant', 'sovereign-id-compliance-expert', 'double-entry-ledger-fintech-expert'
+    ]
+  },
   'ai-mcp': {
     name: 'ai-mcp',
-    description: 'Frontier AI, MCP v1.x, MCP Apps UI, A2A, Agent Evals, Sandboxes & Hybrid RAG (15 skills)',
+    description: 'Frontier AI, MCP v1.x, MCP Apps UI, A2A, Agent Evals, Sandboxes & Hybrid RAG (16 skills)',
     skills: [
       'brainstorming', 'anti-slop', 'mcp-server-architect', 'mcp-apps-ui-expert',
       'agent-evals-benchmark-expert', 'ai-cloud-sandbox-expert', 'a2a-agent-protocol-expert',
@@ -109,6 +118,10 @@ export async function detectRecommendedPacks(workspaceDir = process.cwd()) {
       if (/\b(next|react|vue|svelte|astro|tailwind|hono|prisma|drizzle)\b/.test(keys)) {
         recommended.add('fullstack');
         signals.push('package.json web/fullstack deps');
+      }
+      if (/doku/.test(keys)) {
+        recommended.add('id-saas');
+        signals.push('package.json DOKU dependency');
       }
       if (/\b(expo|react-native|three|@tauri-apps)\b/.test(keys)) {
         recommended.add('mobile-3d');

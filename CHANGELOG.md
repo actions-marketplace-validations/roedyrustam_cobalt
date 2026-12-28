@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - Indonesian SaaS focus
+
+### Added
+- `id-saas` skill pack (13 skills), also recommended by `pack smart` when a DOKU dependency is present.
+- `tests/doku-blueprints.test.mjs` runs the DOKU skill's code blueprints.
+
+### Fixed
+- DOKU blueprints: SNAP `X-EXTERNAL-ID` is now numeric; `AMOUNT_MISMATCH` is now returned; failed Checkout and token calls raise a clear error.
+- README title carries the version again, which the sync gate requires.
+- DOKU webhook replay window raised from 300 seconds to 24 hours so it cannot reject DOKU's retries (sent up to 12 hours later). Deduplication still blocks replays.
+
+---
+
 ## [6.0.1] - 2026-12-24
 
 ### Changed

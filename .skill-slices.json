@@ -1,10 +1,10 @@
 {
   "schema": "cobalt-skill-slices/v6.0.1",
   "version": "6.0.1",
-  "compiledAt": "2026-12-24T14:04:19.123Z",
-  "contentDigest": "4a25e0a1b0f6eb47047a8d6c605da3b772b8da390d4a5d99e6b3873af5b2336d",
+  "compiledAt": "2026-12-28T05:14:16.890Z",
+  "contentDigest": "0389875e25d203e6916c4c410b5cc24e71a22e3b60b16927d43893511d762044",
   "totalSkills": 160,
-  "totalCodeBlueprints": 889,
+  "totalCodeBlueprints": 890,
   "domains": {
     "ai-llm": {
       "count": 32,
@@ -172,7 +172,7 @@
     },
     "testing-security": {
       "count": 32,
-      "blueprints": 195,
+      "blueprints": 196,
       "skills": [
         "agentic-m2m-settlement",
         "ai-code-review-autonomous",
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264997,
-    "compiledSlicesTokensApprox": 52610,
+    "fullRegistryTokensApprox": 265029,
+    "compiledSlicesTokensApprox": 52612,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -3418,12 +3418,13 @@
       ],
       "guardRulesCount": 12,
       "nfrContract": "100% complete zero-placeholder implementation",
-      "codeBlueprintsCount": 17,
+      "codeBlueprintsCount": 18,
       "languagesAvailable": [
         "bash",
         "html",
         "http",
         "json",
+        "sql",
         "text",
         "typescript"
       ],
@@ -3441,12 +3442,12 @@
         {
           "title": "Blueprint 2: Webhook Verification & Atomic Idempotency (DOKU Checkout)",
           "language": "typescript",
-          "lines": 36
+          "lines": 37
         },
         {
           "title": "Blueprint 3: Complete TypeScript Implementation (DOKU Checkout & SNAP Direct)",
           "language": "typescript",
-          "lines": 148
+          "lines": 155
         }
       ],
       "connectedSkillsCount": 19,

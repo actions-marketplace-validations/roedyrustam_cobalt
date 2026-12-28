@@ -73,8 +73,8 @@ Complete multi-section architecture guides, extended tables, and verification ch
 ### Hard Guardrails (Declarative Invariants)
 - **Strict Protocol Signature Separation**: MUST use `HMAC-SHA256` with Base64 SHA-256 `Digest` for Non-SNAP DOKU Checkout (`Signature: HMACSHA256=...`) and `RSA-SHA256` (B2B token) + `HMAC-SHA512` with lowercase hex SHA-256 body hash for SNAP BI Direct APIs.
 - **Byte-Length Guarded Constant-Time Verification**: MUST check `receivedBuf.byteLength === expectedBuf.byteLength` before invoking `crypto.timingSafeEqual` on webhook signatures to avoid `RangeError` exceptions.
-- **ISO-8601 UTC Timestamp & Replay Window (`<= 300s`)**: MUST format `Request-Timestamp` / `X-TIMESTAMP` in strict UTC (`YYYY-MM-DDTHH:mm:ssZ`) without milliseconds and reject incoming webhooks older than `300` seconds.
-- **Unique `X-EXTERNAL-ID` & Atomic Settlement**: MUST generate a unique `X-EXTERNAL-ID` / `Request-Id` per request and guard order fulfillment with an atomic `WHERE status = 'PENDING' AND amount_idr = $2` database transition.
+- **ISO-8601 UTC Timestamp & Retry-Safe Replay Window**: MUST format `Request-Timestamp` in strict UTC (`YYYY-MM-DDTHH:mm:ssZ`) without milliseconds. DOKU retries notifications up to 12 hours later, so do not reject them with a minutes-long window; use 24 hours and rely on deduplication against replays.
+- **Unique `X-EXTERNAL-ID` & Atomic Settlement**: MUST generate a unique `Request-Id` per request (SNAP `X-EXTERNAL-ID`: a numeric string, unique within the day) and guard order fulfillment with an atomic `WHERE status = 'PENDING' AND amount_idr = $2` database transition.
 - **Mandatory `CHANNEL-ID: H2H` on SNAP BI**: MUST include the `CHANNEL-ID: H2H` header on all SNAP BI Direct Virtual Account and QRIS transactional calls.
 
 
